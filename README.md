@@ -909,8 +909,10 @@ npm start
    - APK 输出在 `android-tv/app/build/outputs/apk/debug/app-debug.apk`
 
 2. **使用命令行构建**：
+   使用 mise 管理 Java 时，`android-tv/.mise.toml` 会选择 JDK 21.0.2。请先运行 `mise install` 安装该版本。
    ```bash
    cd android-tv
+   mise install
    ./gradlew assembleDebug
    ```
    APK 输出在 `app/build/outputs/apk/debug/app-debug.apk`
