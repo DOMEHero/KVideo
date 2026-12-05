@@ -9,6 +9,18 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <ImageButton
+        android:id="@+id/native_settings_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="32dp"
+        android:background="#D91A1C22"
+        android:contentDescription="@string/native_settings"
+        android:src="@android:drawable/ic_menu_preferences"
+        android:tint="#FFFFFF" />
+
     <ScrollView
         android:id="@+id/setup_container"
         android:layout_width="match_parent"
@@ -18,7 +30,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="32dp">
@@ -65,6 +77,16 @@
                     android:textColor="#FFFFFF"
                     android:textColorHint="#7D8597"
                     android:textSize="20sp" />
+
+                <Switch
+                    android:id="@+id/background_audio_toggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:minHeight="52dp"
+                    android:text="@string/background_audio_toggle"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp" />
 
                 <TextView
                     android:id="@+id/status_text"

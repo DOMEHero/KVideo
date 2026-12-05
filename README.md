@@ -225,10 +225,11 @@
 ### Android TV 应用
 
 - **WebView 封装**：基于 Android WebView 的轻量 APK，直接加载 KVideo 网页
+- **后台音频**：在启动配置页通过 `Background audio when leaving the app` 开关启用或停用锁屏播放，默认启用
 - **遥控器支持**：D-pad 中心键映射为 Enter，Back 键映射为网页后退
 - **全屏沉浸**：自动横屏、全屏、硬件加速
 - **Leanback 启动器**：支持从 Android TV 主屏直接启动
-- **可配置 URL**：在 `MainActivity.kt` 中修改 `KVIDEO_URL` 常量指向你的部署实例
+- **可配置 URL**：首次启动时输入部署地址，地址保存在设备本地
 
 ### Apple TV 应用
 
@@ -914,11 +915,7 @@ npm start
    ```
    APK 输出在 `app/build/outputs/apk/debug/app-debug.apk`
 
-   如果你希望在构建时预置默认地址，可额外传入 `-PkvideoUrl`：
-   ```bash
-   cd android-tv
-   ./gradlew assembleDebug -PkvideoUrl="https://your-kvideo-instance.com"
-   ```
+   APK 不预置服务器地址。首次启动时输入你的 KVideo 部署地址，地址会保存在设备本地。
 
 3. **安装到 Android TV**：
    ```bash

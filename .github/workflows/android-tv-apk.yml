@@ -11,10 +11,6 @@ on:
         description: "Optional release title"
         required: false
         type: string
-      kvideo_url:
-        description: "Optional default KVideo URL baked into the APK"
-        required: false
-        type: string
 
 permissions:
   contents: write
@@ -26,8 +22,6 @@ concurrency:
 jobs:
   build_android_tv_apk:
     runs-on: ubuntu-latest
-    env:
-      KVIDEO_URL: ${{ inputs.kvideo_url || '' }}
     defaults:
       run:
         working-directory: android-tv
@@ -53,7 +47,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug -PkvideoUrl="$KVIDEO_URL"
+        run: ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -72,8 +66,6 @@ jobs:
         run: |
           release_notes="$(mktemp)"
           effective_title="${RELEASE_TITLE:-Android TV APK ${RELEASE_TAG}}"
-          default_url_text="${KVIDEO_URL:-未预置，首次启动时手动填写}"
-
           cat >"$release_notes" <<EOF
           预构建的 Android TV APK。
 
@@ -83,7 +75,6 @@ jobs:
           3. 保存后即可直接进入
 
           构建提交：$GITHUB_SHA
-          默认地址：$default_url_text
           EOF
 
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then

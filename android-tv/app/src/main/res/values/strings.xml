@@ -3,6 +3,8 @@
     <string name="setup_title">连接你的 KVideo</string>
     <string name="setup_description">首次使用时输入你的 KVideo 部署地址。保存后，APK 会记住这个地址，后续可直接打开。</string>
     <string name="setup_hint">https://example.com</string>
+    <string name="native_settings">KVideo app settings</string>
+    <string name="background_audio_toggle">Background audio when leaving the app</string>
     <string name="setup_footer">提示：如果 APK 已打开站点，按返回直到页面根目录即可回到这里；部分遥控器也可直接按菜单键打开此设置页。</string>
     <string name="button_open_saved">打开已保存地址</string>
     <string name="button_save">保存并重载</string>
